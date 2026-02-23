@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bernardo Mendes | Data Analyst Portfolio</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:        #0f1117;
+      --surface:   #1a1d27;
+      --card:      #20243a;
+      --accent:    #6c63ff;
+      --accent2:   #00d4aa;
+      --accent3:   #ff6584;
+      --text:      #e8eaf6;
+      --muted:     #8892b0;
+      --border:    rgba(108,99,255,.25);
+      --glow:      rgba(108,99,255,.15);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent); text-decoration: none; transition: color .2s; }
+    a:hover { color: var(--accent2); }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(15,17,23,.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 2.5rem;
+    }
+    .nav-logo {
+      font-size: 1.2rem; font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--muted); font-size: .9rem; font-weight: 500; letter-spacing: .03em; }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── Hero ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 7rem 2rem 4rem;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(108,99,255,.18) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 80% 80%, rgba(0,212,170,.1) 0%, transparent 60%),
+        var(--bg);
+      position: relative;
+    }
+    .hero-inner { max-width: 820px; }
+    .hero-tag {
+      display: inline-block;
+      background: var(--glow);
+      border: 1px solid var(--border);
+      color: var(--accent2);
+      font-size: .8rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+      padding: .35rem 1rem; border-radius: 50px; margin-bottom: 1.5rem;
+    }
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+    h1 span {
+      background: linear-gradient(135deg, var(--accent) 30%, var(--accent2) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 1.15rem; color: var(--muted);
+      max-width: 600px; margin: 0 auto 2.5rem;
+    }
+    .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: .75rem 1.8rem; border-radius: 8px;
+      font-size: .95rem; font-weight: 600; cursor: pointer;
+      transition: all .25s; display: inline-flex; align-items: center; gap: .5rem;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #8b85ff);
+      color: #fff; border: none;
+      box-shadow: 0 4px 20px rgba(108,99,255,.4);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(108,99,255,.55); color: #fff; }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    /* floating dots decoration */
+    .dots {
+      position: absolute; pointer-events: none;
+      width: 300px; height: 300px;
+      background-image: radial-gradient(circle, rgba(108,99,255,.35) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .dots-tl { top: 120px; left: 20px; opacity: .5; }
+    .dots-br { bottom: 40px; right: 40px; opacity: .4; }
+
+    /* ── Section shared ── */
+    section { padding: 6rem 2rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+    .section-label {
+      font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: .5rem;
+    }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; }
+    .section-sub { color: var(--muted); margin-top: .6rem; font-size: 1.05rem; }
+
+    /* ── About ── */
+    #about { background: var(--surface); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3rem; align-items: center;
+    }
+    .about-text p { color: var(--muted); margin-bottom: 1rem; }
+    .about-text p strong { color: var(--text); }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.4rem;
+      text-align: center;
+      transition: border-color .25s;
+    }
+    .stat-card:hover { border-color: var(--accent); }
+    .stat-num {
+      font-size: 2rem; font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .stat-label { font-size: .82rem; color: var(--muted); margin-top: .3rem; }
+
+    /* ── Skills ── */
+    .skills-grid { display: flex; flex-wrap: wrap; gap: .9rem; justify-content: center; }
+    .skill-pill {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: .55rem 1.2rem; border-radius: 50px;
+      font-size: .9rem; font-weight: 500;
+      transition: all .25s;
+    }
+    .skill-pill:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    .skill-icon { font-size: 1.1rem; }
+
+    /* ── Projects ── */
+    #projects { background: var(--bg); }
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform .3s, box-shadow .3s, border-color .3s;
+      display: flex; flex-direction: column;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,.4);
+      border-color: var(--accent);
+    }
+    .card-banner {
+      height: 180px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      font-size: 4rem;
+    }
+    .banner-churn   { background: linear-gradient(135deg, #1a1040, #3d2c8d); }
+    .banner-health  { background: linear-gradient(135deg, #0a2a2a, #0d6e6e); }
+    .banner-ifood   { background: linear-gradient(135deg, #2a0a1a, #8d1f4a); }
+    .card-banner::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,.5));
+    }
+    .card-body { padding: 1.6rem; flex: 1; display: flex; flex-direction: column; }
+    .card-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+    .tag {
+      font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      padding: .25rem .7rem; border-radius: 50px;
+    }
+    .tag-purple { background: rgba(108,99,255,.2); color: #a89fff; border: 1px solid rgba(108,99,255,.4); }
+    .tag-teal   { background: rgba(0,212,170,.15); color: #00d4aa; border: 1px solid rgba(0,212,170,.35); }
+    .tag-pink   { background: rgba(255,101,132,.15); color: #ff8fab; border: 1px solid rgba(255,101,132,.35); }
+    .tag-blue   { background: rgba(56,189,248,.15); color: #38bdf8; border: 1px solid rgba(56,189,248,.35); }
+    .tag-orange { background: rgba(251,146,60,.15); color: #fb923c; border: 1px solid rgba(251,146,60,.35); }
+    .card-title { font-size: 1.25rem; font-weight: 700; margin-bottom: .6rem; }
+    .card-desc { color: var(--muted); font-size: .93rem; flex: 1; margin-bottom: 1.4rem; }
+    .card-highlights { margin-bottom: 1.4rem; }
+    .card-highlights h4 { font-size: .78rem; font-weight: 700; color: var(--accent2); letter-spacing: .08em; text-transform: uppercase; margin-bottom: .6rem; }
+    .highlight-item {
+      display: flex; align-items: flex-start; gap: .5rem;
+      font-size: .88rem; color: var(--muted); margin-bottom: .4rem;
+    }
+    .highlight-item::before { content: '▸'; color: var(--accent); flex-shrink: 0; margin-top: .05rem; }
+    .card-footer {
+      display: flex; gap: .8rem; flex-wrap: wrap;
+      padding-top: 1rem; border-top: 1px solid var(--border);
+    }
+    .card-link {
+      font-size: .85rem; font-weight: 600; color: var(--muted);
+      display: inline-flex; align-items: center; gap: .35rem;
+      transition: color .2s;
+    }
+    .card-link:hover { color: var(--accent2); }
+
+    /* ── Contact ── */
+    #contact { background: var(--surface); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3rem; align-items: start;
+    }
+    .contact-info h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: .8rem; }
+    .contact-info p { color: var(--muted); margin-bottom: 1.5rem; }
+    .contact-links { display: flex; flex-direction: column; gap: .8rem; }
+    .contact-item {
+      display: flex; align-items: center; gap: .8rem;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: .9rem 1.2rem;
+      transition: border-color .25s, transform .25s;
+    }
+    .contact-item:hover { border-color: var(--accent); transform: translateX(4px); }
+    .contact-icon { font-size: 1.3rem; }
+    .contact-label { font-size: .8rem; color: var(--muted); }
+    .contact-val { font-size: .95rem; font-weight: 600; color: var(--text); }
+    .contact-cta { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; }
+    .contact-cta h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: .8rem; }
+    .contact-cta p { color: var(--muted); font-size: .92rem; margin-bottom: 1.5rem; }
+    .contact-cta .btn-primary { width: 100%; justify-content: center; }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center; padding: 2rem;
+      color: var(--muted); font-size: .85rem;
+      border-top: 1px solid var(--border);
+    }
+    footer span { color: var(--accent); }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.2rem; }
+      .nav-links { gap: 1.2rem; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .nav-links { display: none; }
+      .about-stats { grid-template-columns: 1fr; }
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp .7s ease both; }
+    .delay-1 { animation-delay: .1s; }
+    .delay-2 { animation-delay: .22s; }
+    .delay-3 { animation-delay: .36s; }
+    .delay-4 { animation-delay: .5s; }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <span class="nav-logo">BM.</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="dots dots-tl"></div>
+  <div class="dots dots-br"></div>
+  <div class="hero-inner">
+    <div class="hero-tag fade-up">📊 Data Analyst</div>
+    <h1 class="fade-up delay-1">
+      Hi, I'm <span>Bernardo Mendes</span><br/>Turning Data Into Decisions
+    </h1>
+    <p class="hero-sub fade-up delay-2">
+      Data analyst passionate about uncovering patterns in complex datasets,
+      building insightful dashboards, and translating numbers into clear
+      business narratives.
+    </p>
+    <div class="hero-cta fade-up delay-3">
+      <a href="#projects" class="btn btn-primary">
+        <span>🚀</span> View My Projects
+      </a>
+      <a href="#contact" class="btn btn-outline">
+        <span>✉️</span> Get In Touch
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">About Me</div>
+      <h2>A Little Bit About Myself</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I'm <strong>Bernardo Mendes</strong>, a data analyst with a strong focus on
+          <strong>statistical analysis, segmentation, and business intelligence</strong>.
+          I specialize in transforming raw data into actionable insights that drive smarter
+          decisions across marketing, operations, and strategy.
+        </p>
+        <p>
+          My work spans from <strong>exploratory data analysis and clustering</strong> to
+          <strong>A/B testing and predictive modeling</strong>, always with a business-first
+          mindset. I enjoy building clean dashboards and telling compelling stories through data.
+        </p>
+        <p>
+          Currently deepening my expertise through a <strong>postgraduate program in Data Science</strong>,
+          applying advanced statistical techniques to real-world business challenges.
+        </p>
+        <a href="#projects" class="btn btn-outline" style="margin-top:1rem; display:inline-flex;">
+          See My Work →
+        </a>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Data Projects</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">10K+</div>
+          <div class="stat-label">Records Analyzed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">4</div>
+          <div class="stat-label">Core Tech Skills</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Curiosity for Data</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section id="skills" style="background: var(--bg);">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">Technical Skills</div>
+      <h2>Tools & Technologies</h2>
+      <p class="section-sub">The stack I use to analyze, visualize, and communicate data</p>
+    </div>
+    <div class="skills-grid">
+      <span class="skill-pill"><span class="skill-icon">📊</span> Power BI</span>
+      <span class="skill-pill"><span class="skill-icon">🐍</span> Python</span>
+      <span class="skill-pill"><span class="skill-icon">🗄️</span> SQL</span>
+      <span class="skill-pill"><span class="skill-icon">📗</span> Excel (Advanced)</span>
+      <span class="skill-pill"><span class="skill-icon">📐</span> Statistics</span>
+      <span class="skill-pill"><span class="skill-icon">🔍</span> Exploratory Data Analysis</span>
+      <span class="skill-pill"><span class="skill-icon">🧩</span> Customer Segmentation</span>
+      <span class="skill-pill"><span class="skill-icon">🧪</span> A/B Testing</span>
+      <span class="skill-pill"><span class="skill-icon">📉</span> Churn Analysis</span>
+      <span class="skill-pill"><span class="skill-icon">🌐</span> Clustering (K-Means)</span>
+      <span class="skill-pill"><span class="skill-icon">📈</span> Data Visualization</span>
+      <span class="skill-pill"><span class="skill-icon">💡</span> Business Intelligence</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">Portfolio</div>
+      <h2>Featured Projects</h2>
+      <p class="section-sub">Real-world analyses tackling business challenges with data</p>
+    </div>
+    <div class="projects-grid">
+
+      <!-- Project 1: Customer Churn -->
+      <div class="project-card">
+        <div class="card-banner banner-churn">📉</div>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="tag tag-purple">Power BI</span>
+            <span class="tag tag-blue">Excel</span>
+            <span class="tag tag-pink">Churn Analysis</span>
+          </div>
+          <h3 class="card-title">Customer Churn Analysis</h3>
+          <p class="card-desc">
+            End-to-end analysis of a 10,000-customer banking dataset to understand
+            churn behavior, identify high-risk segments, and build an interactive
+            Power BI dashboard for business stakeholders.
+          </p>
+          <div class="card-highlights">
+            <h4>Key Insights</h4>
+            <div class="highlight-item">Identified a 20.38% overall churn rate across the customer base</div>
+            <div class="highlight-item">Detected geographic concentration of churners in Germany (32% vs ~16% for France & Spain)</div>
+            <div class="highlight-item">Applied Information Value (IV) methodology to rank feature predictive power</div>
+            <div class="highlight-item">Segmented churn by age group, gender, product usage, and account balance</div>
+            <div class="highlight-item">Built interactive Power BI dashboards with drill-through filters</div>
+          </div>
+          <div class="card-footer">
+            <span class="card-link">🛠 Power BI · Excel · Statistics</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2: Health Insurance -->
+      <div class="project-card">
+        <div class="card-banner banner-health">🏥</div>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="tag tag-teal">Clustering</span>
+            <span class="tag tag-blue">Excel</span>
+            <span class="tag tag-orange">Segmentation</span>
+          </div>
+          <h3 class="card-title">Health Insurance Risk Segmentation</h3>
+          <p class="card-desc">
+            Clustering-based segmentation project for a fictional health insurer
+            (HealthSecure), uncovering distinct client risk profiles and their
+            impact on healthcare cost allocation and pricing strategy.
+          </p>
+          <div class="card-highlights">
+            <h4>Key Insights</h4>
+            <div class="highlight-item">Applied K-Means clustering to group clients by risk profile and consumption behavior</div>
+            <div class="highlight-item">Identified high-cost segments driven by age, BMI, and pre-existing conditions</div>
+            <div class="highlight-item">Linked behavioral clusters to claim frequency and medical cost variance</div>
+            <div class="highlight-item">Delivered actionable recommendations for personalized insurance pricing</div>
+            <div class="highlight-item">Visualized cluster characteristics and cost distributions</div>
+          </div>
+          <div class="card-footer">
+            <span class="card-link">🛠 Excel · K-Means · Statistical Analysis</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3: iFood -->
+      <div class="project-card">
+        <div class="card-banner banner-ifood">🍔</div>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="tag tag-pink">A/B Testing</span>
+            <span class="tag tag-purple">CRM</span>
+            <span class="tag tag-orange">Marketing Analytics</span>
+          </div>
+          <h3 class="card-title">iFood CRM & Campaign Analysis</h3>
+          <p class="card-desc">
+            Data analyst case study for iFood, combining customer segmentation,
+            A/B testing, and sampling techniques to optimize promotional campaign
+            ROI and improve CRM targeting strategy.
+          </p>
+          <div class="card-highlights">
+            <h4>Key Insights</h4>
+            <div class="highlight-item">Designed and analyzed A/B test to measure promotional campaign effectiveness</div>
+            <div class="highlight-item">Applied statistical sampling techniques to ensure representative test groups</div>
+            <div class="highlight-item">Identified the highest-ROI customer segments for targeted campaigns</div>
+            <div class="highlight-item">Built a statistical report on acceptance rates across customer clusters</div>
+            <div class="highlight-item">Proposed data-driven recommendations to increase campaign conversion rates</div>
+          </div>
+          <div class="card-footer">
+            <span class="card-link">🛠 Excel · A/B Testing · Sampling · Statistics</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">Contact</div>
+      <h2>Let's Work Together</h2>
+      <p class="section-sub">Open to data analyst roles, freelance projects, and collaborations</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Get In Touch</h3>
+        <p>
+          Whether you have a data challenge to solve, a project to discuss,
+          or just want to connect — feel free to reach out!
+        </p>
+        <div class="contact-links">
+          <a href="mailto:thassyo@gmail.com" class="contact-item">
+            <span class="contact-icon">📧</span>
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-val">thassyo@gmail.com</div>
+            </div>
+          </a>
+          <a href="https://www.linkedin.com/in/thassyomendes/" target="_blank" class="contact-item">
+            <span class="contact-icon">💼</span>
+            <div>
+              <div class="contact-label">LinkedIn</div>
+              <div class="contact-val">linkedin.com/in/thassyomendes</div>
+            </div>
+          </a>
+          <a href="https://github.com/thassyomendes" target="_blank" class="contact-item">
+            <span class="contact-icon">🐙</span>
+            <div>
+              <div class="contact-label">GitHub</div>
+              <div class="contact-val">github.com/thassyomendes</div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="contact-cta">
+        <h3>Available for Opportunities</h3>
+        <p>
+          I'm currently open to full-time data analyst positions, consulting
+          projects, and collaborations. Let's turn your data into insights!
+        </p>
+        <a href="mailto:thassyo@gmail.com" class="btn btn-primary">
+          📩 Send Me a Message
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>Built with <span>♥</span> by Bernardo Mendes · Data Analyst Portfolio · 2025</p>
+</footer>
+
+</body>
+</html>
